@@ -314,12 +314,15 @@ async function postJson(path, body) {
 export const postReport = (report) => postJson('/api/reports', report);
 export const confirmReportOnServer = (id) => postJson(`/api/reports/${id}/confirm`, {});
 
+// Login and signup wait longer: a sleeping free Render server can take about a minute to wake.
+const AUTH_TIMEOUT_MS = 70000;
+
 async function authRequest(path, body) {
   const response = await fetch(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(AUTH_TIMEOUT_MS),
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {

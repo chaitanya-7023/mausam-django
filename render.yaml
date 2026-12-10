@@ -8,7 +8,7 @@ services:
     plan: free
     rootDir: .
     buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput
-    startCommand: python backend/manage.py migrate --noinput && cd backend && gunicorn mausam_backend.wsgi --bind 0.0.0.0:$PORT
+    startCommand: python backend/manage.py migrate --noinput && cd backend && gunicorn mausam_backend.wsgi --bind 0.0.0.0:$PORT --threads 4 --timeout 120
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
