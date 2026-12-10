@@ -1,0 +1,20 @@
+# Render Blueprint: one free Python web service. Django serves the API (/api/...),
+# the admin (/admin/) and the built React app from frontend/dist.
+# Render sets PORT, RENDER and RENDER_EXTERNAL_HOSTNAME itself.
+services:
+  - type: web
+    name: mausam-django
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput
+    startCommand: python backend/manage.py migrate --noinput && cd backend && gunicorn mausam_backend.wsgi --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"

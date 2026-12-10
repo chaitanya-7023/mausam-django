@@ -1,0 +1,12 @@
+data/
+node_modules/
+__pycache__/
+*.pyc
+backend/db.sqlite3
+backend/staticfiles/
+.venv/
+.claude/
+*.docx
+*.pdf
+Ashvale-Viva-Notes.md
+Serviqo-Interview-Notes.md
